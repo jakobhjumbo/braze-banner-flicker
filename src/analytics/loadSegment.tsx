@@ -13,7 +13,12 @@ const SEGMENT_WRITE_KEY = "REPLACE_ME";
 export const segment = new AnalyticsBrowser();
 
 export const loadSegment = () => {
-  if (segment.instance?.initialized) return;
+  console.log("load segment was called");
+
+  if (segment.instance?.initialized) {
+	console.log("load segment exited early because it was already initialised");
+	return;
+  }
 
   segment.load(
     { writeKey: SEGMENT_WRITE_KEY },
